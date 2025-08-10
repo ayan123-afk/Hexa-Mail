@@ -1,0 +1,1985 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hexa Mail</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4A6CF7;
+            --primary-dark: #3A57D4;
+            --primary-light: #EFF3FF;
+            --secondary: #8C52FF;
+            --secondary-dark: #7A3EE6;
+            --accent: #38B2AC;
+            --dark: #2D3748;
+            --darker: #1A202C;
+            --light: #F7FAFC;
+            --gray: #E2E8F0;
+            --gray-dark: #CBD5E0;
+            --success: #48BB78;
+            --warning: #ED8936;
+            --error: #F56565;
+            --card-gradient: linear-gradient(135deg, #f5f7ff 0%, #eef1fb 100%);
+            --header-gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-main: 'Montserrat', sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            --border-radius: 12px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6ebfa 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: var(--header-gradient);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            height: 80px;
+        }
+        
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-family: var(--font-main);
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(74, 108, 247, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(140, 82, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-text {
+            background: none;
+            border: none;
+            color: var(--primary);
+            padding: 0;
+            font-weight: 600;
+        }
+        
+        .btn-text:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .btn-icon:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        /* Container & Card Styles */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(74, 108, 247, 0.1);
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray);
+            background: var(--card-gradient);
+        }
+        
+        .card-header h2 {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            font-size: 1.75rem;
+            text-align: center;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--darker);
+            font-family: var(--font-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid var(--gray-dark);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: var(--font-main);
+            transition: var(--transition);
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        .form-text {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--dark);
+            font-family: var(--font-secondary);
+        }
+        
+        .password-strength {
+            height: 6px;
+            width: 100%;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        /* Auth Pages */
+        .auth-container {
+            max-width: 500px;
+            margin: 3rem auto;
+        }
+        
+        .auth-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-family: var(--font-secondary);
+            color: var(--dark);
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .sidebar {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+            height: fit-content;
+            background: var(--card-gradient);
+        }
+        
+        .profile-card {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--header-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 auto 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-name {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .profile-email {
+            font-family: monospace;
+            background-color: var(--gray);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            word-break: break-all;
+        }
+        
+        .profile-desc {
+            font-size: 0.875rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .nav-menu {
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 1rem;
+            border-radius: var(--border-radius);
+            color: var(--dark);
+            text-decoration: none;
+            transition: var(--transition);
+            font-family: var(--font-secondary);
+            font-weight: 500;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+        
+        .nav-link i {
+            width: 1.5rem;
+            text-align: center;
+        }
+        
+        .main-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+            background: var(--card-gradient);
+        }
+        
+        /* Welcome Message */
+        .welcome-message {
+            background: linear-gradient(135deg, #EBF8FF, #BEE3F8);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--secondary);
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .welcome-message h3 {
+            font-family: var(--font-heading);
+            color: var(--secondary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .welcome-message p {
+            color: var(--darker);
+            line-height: 1.6;
+        }
+        
+        /* Message List */
+        .message-list {
+            list-style: none;
+        }
+        
+        .message-item {
+            padding: 1.2rem;
+            border-bottom: 1px solid var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-radius: var(--border-radius);
+        }
+        
+        .message-item:hover {
+            background-color: rgba(74, 108, 247, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .message-item.unread {
+            background-color: #EBF8FF;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .message-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--header-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+        
+        .message-content {
+            flex-grow: 1;
+            min-width: 0;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+            align-items: center;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 1.05rem;
+        }
+        
+        .message-time {
+            color: var(--dark);
+            font-size: 0.875rem;
+            flex-shrink: 0;
+            margin-left: 0.5rem;
+        }
+        
+        .message-subject {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--darker);
+        }
+        
+        .message-preview {
+            color: var(--dark);
+            font-size: 0.875rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* Message Detail */
+        .message-detail {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+            margin-top: 1rem;
+            animation: fadeIn 0.3s ease-out;
+            border: 1px solid rgba(74, 108, 247, 0.1);
+        }
+        
+        .message-detail-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .message-detail-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--darker);
+            margin-bottom: 0.5rem;
+        }
+        
+        .message-detail-meta {
+            color: var(--dark);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+        
+        .message-detail-body {
+            line-height: 1.8;
+            white-space: pre-wrap;
+            padding: 1rem 0;
+            font-size: 1.05rem;
+        }
+        
+        .message-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* Compose Form */
+        .compose-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .compose-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        /* User Profile Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-slow);
+        }
+        
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            transform: translateY(20px);
+            transition: var(--transition-slow);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--card-gradient);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6ebfa 100%);
+        }
+        
+        .modal-header h3 {
+            font-family: var(--font-heading);
+            color: var(--primary);
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .profile-info {
+            margin-bottom: 1.5rem;
+        }
+        
+        .profile-info-item {
+            display: flex;
+            margin-bottom: 1rem;
+            align-items: flex-start;
+        }
+        
+        .profile-info-label {
+            font-weight: 600;
+            width: 120px;
+            color: var(--darker);
+            flex-shrink: 0;
+        }
+        
+        .profile-info-value {
+            flex-grow: 1;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--dark);
+        }
+        
+        .empty-state i {
+            font-size: 3.5rem;
+            color: var(--gray-dark);
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+        
+        .empty-state h3 {
+            font-family: var(--font-heading);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .empty-state p {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+                height: auto;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+        
+        /* Animations */
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+        
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.7rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .badge-primary {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+        }
+        
+        .badge-secondary {
+            background-color: #BEE3F8;
+            color: var(--secondary-dark);
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 0.75rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.5rem; }
+        
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-5 { margin-bottom: 1.5rem; }
+        
+        .w-full { width: 100%; }
+        
+        /* Password strength colors */
+        .strength-0 { width: 20%; background: #ff4d4d; }
+        .strength-1 { width: 40%; background: #ff8c1a; }
+        .strength-2 { width: 60%; background: #ffcc00; }
+        .strength-3 { width: 80%; background: #66cc66; }
+        .strength-4 { width: 100%; background: #00b300; }
+        
+        /* Security indicator */
+        .security-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            background: rgba(56, 178, 172, 0.1);
+            padding: 0.7rem;
+            border-radius: var(--border-radius);
+        }
+        
+        .security-icon {
+            color: var(--success);
+        }
+        
+        /* Alert */
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+            animation: fadeIn 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #f56565;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 4px solid #48BB78;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #c5c5c5;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        
+        /* Hover effects */
+        .btn, .nav-link, .message-item {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        
+        /* Status indicator */
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        
+        .online {
+            background-color: var(--success);
+        }
+        
+        /* Content section */
+        .content-section {
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-envelope-open-text logo-icon"></i>
+            <span>Hexa Mail</span>
+        </div>
+        <div class="header-actions" id="header-actions">
+            <!-- Dynamically filled -->
+        </div>
+    </header>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Login/Signup Card -->
+        <div id="auth-container" class="auth-container">
+            <div class="card">
+                <div class="card-header">
+                    <h2 id="auth-title">Welcome to Hexa Mail</h2>
+                </div>
+                <div class="card-body">
+                    <!-- Login Form -->
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email" class="form-label">Your Email</label>
+                            <input type="email" id="login-email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password" class="form-label">Password</label>
+                            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                            <i class="fas fa-eye password-toggle" id="toggle-login-password"></i>
+                        </div>
+                        <button type="submit" id="login-btn" class="btn btn-primary w-full">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        <div class="auth-switch mt-4">
+                            <p>Don't have an account? <button type="button" id="show-create-account" class="btn-text">Create one</button></p>
+                        </div>
+                    </form>
+                    
+                    <!-- Create Account Form -->
+                    <form id="create-account-form" class="hidden">
+                        <div class="form-group">
+                            <label for="create-name" class="form-label">Your Name</label>
+                            <input type="text" id="create-name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="create-email" class="form-label">Your Email</label>
+                            <input type="email" id="create-email" class="form-control" placeholder="username@hexamail.com" required>
+                            <div class="form-text">Your Hexa Mail email address</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="create-password" class="form-label">Password</label>
+                            <input type="password" id="create-password" class="form-control" placeholder="Create a strong password" required>
+                            <i class="fas fa-eye password-toggle" id="toggle-create-password"></i>
+                            <div class="password-strength">
+                                <div class="password-strength-bar" id="password-strength-bar"></div>
+                            </div>
+                            <div id="password-strength-text" class="form-text">Password strength: weak</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="create-confirm-password" class="form-label">Confirm Password</label>
+                            <input type="password" id="create-confirm-password" class="form-control" placeholder="Confirm your password" required>
+                            <i class="fas fa-eye password-toggle" id="toggle-confirm-password"></i>
+                        </div>
+                        <div class="form-group">
+                            <label for="create-country" class="form-label">Country</label>
+                            <input type="text" id="create-country" class="form-control" placeholder="Enter your country" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="create-desc" class="form-label">Short Description</label>
+                            <textarea id="create-desc" class="form-control" rows="3" placeholder="Tell us something about yourself"></textarea>
+                        </div>
+                        <div class="security-indicator">
+                            <i class="fas fa-shield-alt security-icon"></i>
+                            <span>All your data is securely encrypted</span>
+                        </div>
+                        <button type="submit" id="create-account-btn" class="btn btn-primary w-full">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                        <div class="auth-switch mt-4">
+                            <p>Already have an account? <button type="button" id="show-login" class="btn-text">Login here</button></p>
+                        </div>
+                    </form>
+                    
+                    <!-- Account Created Success -->
+                    <div id="account-created" class="hidden">
+                        <div class="text-center">
+                            <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--success); margin-bottom: 1rem;"></i>
+                            <h3 style="font-family: var(--font-heading); margin-bottom: 1rem;">Account Created Successfully!</h3>
+                            <div class="uid-display" style="background-color: var(--gray); padding: 1rem; border-radius: 0.5rem; font-family: monospace; font-size: 1.25rem; margin-bottom: 1.5rem;">
+                                Your Email: <span id="generated-email" style="font-weight: 700; color: var(--primary);"></span>
+                            </div>
+                            <p class="mb-4">Your account is now secure with your password. Welcome to Hexa Mail!</p>
+                            <button id="proceed-to-login" class="btn btn-primary">
+                                <i class="fas fa-sign-in-alt"></i> Continue to Login
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard -->
+        <div id="dashboard" class="hidden">
+            <!-- Welcome Message -->
+            <div class="welcome-message" id="welcome-message">
+                <!-- Filled dynamically -->
+            </div>
+            
+            <div class="dashboard">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <!-- Profile Card -->
+                    <div class="profile-card">
+                        <div class="profile-avatar" id="profile-avatar">
+                            <!-- Filled with initials -->
+                        </div>
+                        <h3 class="profile-name" id="profile-name"></h3>
+                        <div class="profile-email" id="profile-email"></div>
+                        <p class="profile-desc" id="profile-desc"></p>
+                        <button id="view-profile-btn" class="btn btn-outline btn-sm">
+                            <i class="fas fa-user-edit"></i> View Profile
+                        </button>
+                    </div>
+                    
+                    <!-- Navigation -->
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active" data-tab="inbox">
+                                <i class="fas fa-inbox"></i>
+                                <span>Inbox</span>
+                                <span class="badge badge-primary ml-auto" id="inbox-count">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-tab="compose">
+                                <i class="fas fa-pen"></i>
+                                <span>Compose</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-tab="sent">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Sent</span>
+                                <span class="badge badge-secondary ml-auto" id="sent-count">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-tab="profile">
+                                <i class="fas fa-user-cog"></i>
+                                <span>Profile Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="main-content">
+                    <!-- Inbox Tab -->
+                    <div id="inbox-tab">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="section-title">
+                                <i class="fas fa-inbox"></i> Inbox
+                            </h2>
+                            <button id="refresh-inbox" class="btn-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        
+                        <ul class="message-list" id="inbox-messages">
+                            <!-- Filled dynamically -->
+                        </ul>
+                    </div>
+                    
+                    <!-- Compose Tab -->
+                    <div id="compose-tab" class="hidden">
+                        <h2 class="section-title">
+                            <i class="fas fa-pen"></i> Compose Message
+                        </h2>
+                        
+                        <form class="compose-form" id="compose-form">
+                            <div class="form-group">
+                                <label for="recipient-email" class="form-label">Recipient Email</label>
+                                <input type="email" id="recipient-email" class="form-control" placeholder="Enter recipient's email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="recipient-name" class="form-label">Recipient Name</label>
+                                <input type="text" id="recipient-name" class="form-control" placeholder="Enter recipient's name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message-subject" class="form-label">Subject</label>
+                                <input type="text" id="message-subject" class="form-control" placeholder="Enter message subject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message-content" class="form-label">Message</label>
+                                <textarea id="message-content" class="form-control" rows="10" placeholder="Type your message here..." required></textarea>
+                            </div>
+                            <div class="compose-actions">
+                                <button type="reset" class="btn btn-outline">
+                                    <i class="fas fa-trash"></i> Discard
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div id="send-confirmation" class="hidden" style="background-color: var(--success); color: white; padding: 1rem; border-radius: 0.5rem; margin-top: 1.5rem; animation: fadeIn 0.3s;">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- Sent Tab -->
+                    <div id="sent-tab" class="hidden">
+                        <h2 class="section-title">
+                            <i class="fas fa-paper-plane"></i> Sent Messages
+                        </h2>
+                        
+                        <ul class="message-list" id="sent-messages">
+                            <!-- Filled dynamically -->
+                        </ul>
+                    </div>
+                    
+                    <!-- Profile Tab -->
+                    <div id="profile-tab" class="hidden">
+                        <h2 class="section-title">
+                            <i class="fas fa-user-cog"></i> Profile Settings
+                        </h2>
+                        
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label for="edit-name" class="form-label">Your Name</label>
+                                <input type="text" id="edit-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-country" class="form-label">Country</label>
+                                <input type="text" id="edit-country" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-desc" class="form-label">Description</label>
+                                <textarea id="edit-desc" class="form-control" rows="4"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Your Email</label>
+                                <div style="background-color: var(--gray); padding: 0.75rem; border-radius: 0.5rem; font-family: monospace; font-weight: 600;" id="profile-email-display"></div>
+                                <div class="form-text">This is your unique email address. You cannot change it.</div>
+                            </div>
+                            <div class="compose-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- User Profile Modal -->
+    <div class="modal" id="user-profile-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>User Profile</h3>
+                <button class="btn-icon" id="close-profile-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-4">
+                    <div class="profile-avatar" style="width: 100px; height: 100px; font-size: 2.5rem; margin: 0 auto 1rem;" id="modal-avatar">
+                        <!-- Filled dynamically -->
+                    </div>
+                    <h3 style="font-family: var(--font-heading);" id="modal-name"></h3>
+                    <div id="modal-email-container" style="margin-bottom: 1rem;">
+                        <span class="profile-email" id="modal-email"></span>
+                    </div>
+                </div>
+                
+                <div class="profile-info">
+                    <div class="profile-info-item">
+                        <div class="profile-info-label">Country:</div>
+                        <div class="profile-info-value" id="modal-country"></div>
+                    </div>
+                    <div class="profile-info-item">
+                        <div class="profile-info-label">About:</div>
+                        <div class="profile-info-value" id="modal-desc"></div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <button class="btn btn-secondary" id="send-message-to-user">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const authContainer = document.getElementById('auth-container');
+            const dashboard = document.getElementById('dashboard');
+            const headerActions = document.getElementById('header-actions');
+            const welcomeMessage = document.getElementById('welcome-message');
+            
+            // Auth Forms
+            const loginForm = document.getElementById('login-form');
+            const createAccountForm = document.getElementById('create-account-form');
+            const accountCreated = document.getElementById('account-created');
+            const authTitle = document.getElementById('auth-title');
+            
+            // Login Form
+            const loginEmail = document.getElementById('login-email');
+            const loginPassword = document.getElementById('login-password');
+            const toggleLoginPassword = document.getElementById('toggle-login-password');
+            const loginBtn = document.getElementById('login-btn');
+            const showCreateAccount = document.getElementById('show-create-account');
+            
+            // Create Account Form
+            const createName = document.getElementById('create-name');
+            const createEmail = document.getElementById('create-email');
+            const createPassword = document.getElementById('create-password');
+            const toggleCreatePassword = document.getElementById('toggle-create-password');
+            const createConfirmPassword = document.getElementById('create-confirm-password');
+            const toggleConfirmPassword = document.getElementById('toggle-confirm-password');
+            const createCountry = document.getElementById('create-country');
+            const createDesc = document.getElementById('create-desc');
+            const createAccountBtn = document.getElementById('create-account-btn');
+            const generatedEmail = document.getElementById('generated-email');
+            const proceedToLogin = document.getElementById('proceed-to-login');
+            const showLogin = document.getElementById('show-login');
+            const passwordStrengthBar = document.getElementById('password-strength-bar');
+            const passwordStrengthText = document.getElementById('password-strength-text');
+            
+            // Dashboard Elements
+            const sidebarLinks = document.querySelectorAll('.nav-link');
+            const inboxTab = document.getElementById('inbox-tab');
+            const composeTab = document.getElementById('compose-tab');
+            const sentTab = document.getElementById('sent-tab');
+            const profileTab = document.getElementById('profile-tab');
+            const inboxMessages = document.getElementById('inbox-messages');
+            const sentMessages = document.getElementById('sent-messages');
+            const refreshInbox = document.getElementById('refresh-inbox');
+            
+            // Profile Elements
+            const profileAvatar = document.getElementById('profile-avatar');
+            const profileName = document.getElementById('profile-name');
+            const profileEmail = document.getElementById('profile-email');
+            const profileDesc = document.getElementById('profile-desc');
+            const viewProfileBtn = document.getElementById('view-profile-btn');
+            const profileForm = document.getElementById('profile-form');
+            const editName = document.getElementById('edit-name');
+            const editCountry = document.getElementById('edit-country');
+            const editDesc = document.getElementById('edit-desc');
+            const profileEmailDisplay = document.getElementById('profile-email-display');
+            
+            // Compose Form
+            const composeForm = document.getElementById('compose-form');
+            const recipientEmail = document.getElementById('recipient-email');
+            const recipientName = document.getElementById('recipient-name');
+            const messageSubject = document.getElementById('message-subject');
+            const messageContent = document.getElementById('message-content');
+            const sendConfirmation = document.getElementById('send-confirmation');
+            
+            // Modal Elements
+            const userProfileModal = document.getElementById('user-profile-modal');
+            const closeProfileModal = document.getElementById('close-profile-modal');
+            const modalAvatar = document.getElementById('modal-avatar');
+            const modalName = document.getElementById('modal-name');
+            const modalEmail = document.getElementById('modal-email');
+            const modalEmailContainer = document.getElementById('modal-email-container');
+            const modalCountry = document.getElementById('modal-country');
+            const modalDesc = document.getElementById('modal-desc');
+            const sendMessageToUser = document.getElementById('send-message-to-user');
+            
+            // State
+            let currentUser = null;
+            let messages = [];
+            let sentMessagesData = [];
+            let checkMessagesInterval = null;
+            let currentViewingProfile = null;
+            
+            // Initialize
+            checkAuthState();
+            setupEventListeners();
+            
+            function setupEventListeners() {
+                // Auth Forms
+                showCreateAccount.addEventListener('click', showCreateAccountForm);
+                showLogin.addEventListener('click', showLoginForm);
+                loginForm.addEventListener('submit', handleLogin);
+                createAccountForm.addEventListener('submit', createAccount);
+                proceedToLogin.addEventListener('click', () => {
+                    showLoginForm();
+                    loginEmail.value = createEmail.value;
+                });
+                
+                // Password toggle
+                toggleLoginPassword.addEventListener('click', () => togglePasswordVisibility(loginPassword, toggleLoginPassword));
+                toggleCreatePassword.addEventListener('click', () => togglePasswordVisibility(createPassword, toggleCreatePassword));
+                toggleConfirmPassword.addEventListener('click', () => togglePasswordVisibility(createConfirmPassword, toggleConfirmPassword));
+                
+                // Password strength
+                createPassword.addEventListener('input', checkPasswordStrength);
+                
+                // Dashboard Navigation
+                sidebarLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const tab = link.getAttribute('data-tab');
+                        switchTab(tab);
+                        
+                        // Update active state
+                        sidebarLinks.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                    });
+                });
+                
+                // Message Actions
+                refreshInbox.addEventListener('click', loadMessages);
+                composeForm.addEventListener('submit', sendMessage);
+                
+                // Profile Actions
+                viewProfileBtn.addEventListener('click', showCurrentUserProfile);
+                profileForm.addEventListener('submit', updateProfile);
+                
+                // Modal Actions
+                closeProfileModal.addEventListener('click', () => {
+                    userProfileModal.classList.remove('active');
+                });
+                
+                sendMessageToUser.addEventListener('click', () => {
+                    userProfileModal.classList.remove('active');
+                    switchTab('compose');
+                    recipientEmail.value = currentViewingProfile.email;
+                    recipientName.value = currentViewingProfile.name;
+                    messageSubject.focus();
+                });
+                
+                // Close modal when clicking outside
+                userProfileModal.addEventListener('click', (e) => {
+                    if (e.target === userProfileModal) {
+                        userProfileModal.classList.remove('active');
+                    }
+                });
+            }
+            
+            function togglePasswordVisibility(passwordField, toggleIcon) {
+                if (passwordField.type === 'password') {
+                    passwordField.type = 'text';
+                    toggleIcon.classList.remove('fa-eye');
+                    toggleIcon.classList.add('fa-eye-slash');
+                } else {
+                    passwordField.type = 'password';
+                    toggleIcon.classList.remove('fa-eye-slash');
+                    toggleIcon.classList.add('fa-eye');
+                }
+            }
+            
+            function checkPasswordStrength() {
+                const password = createPassword.value;
+                let strength = 0;
+                
+                // Length check
+                if (password.length >= 8) strength++;
+                if (password.length >= 12) strength++;
+                
+                // Character types
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+                
+                // Update strength bar
+                passwordStrengthBar.className = 'password-strength-bar';
+                passwordStrengthBar.classList.add(`strength-${Math.min(strength, 4)}`);
+                
+                // Update text
+                const strengthText = ['Very Weak', 'Weak', 'Fair', 'Strong', 'Very Strong'][Math.min(strength, 4)];
+                passwordStrengthText.textContent = `Password strength: ${strengthText}`;
+            }
+            
+            function checkAuthState() {
+                const userData = JSON.parse(localStorage.getItem('hexamailUser'));
+                if (userData) {
+                    currentUser = userData;
+                    showDashboard();
+                    loadMessages();
+                    loadSentMessages();
+                    startMessageChecking();
+                    updateHeader();
+                    showWelcomeMessage(true);
+                    loadProfileData();
+                }
+            }
+            
+            function showCreateAccountForm(e) {
+                if (e) e.preventDefault();
+                loginForm.classList.add('hidden');
+                createAccountForm.classList.remove('hidden');
+                accountCreated.classList.add('hidden');
+                authTitle.textContent = 'Create Your Account';
+                createName.focus();
+            }
+            
+            function showLoginForm(e) {
+                if (e) e.preventDefault();
+                createAccountForm.classList.add('hidden');
+                accountCreated.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                authTitle.textContent = 'Welcome to Hexa Mail';
+                loginEmail.focus();
+            }
+            
+            function handleLogin(e) {
+                e.preventDefault();
+                
+                const email = loginEmail.value.trim();
+                const password = loginPassword.value.trim();
+                
+                if (!email || !password) {
+                    showAlert('Please enter both email and password', 'error');
+                    return;
+                }
+                
+                // Check if user exists
+                const users = JSON.parse(localStorage.getItem('hexamailUsers')) || [];
+                const user = users.find(u => u.email === email);
+                
+                if (!user) {
+                    showAlert('No account found with this email', 'error');
+                    return;
+                }
+                
+                // Check password
+                if (user.password !== password) {
+                    showAlert('Incorrect password', 'error');
+                    return;
+                }
+                
+                // Login successful
+                currentUser = user;
+                localStorage.setItem('hexamailUser', JSON.stringify(currentUser));
+                
+                showDashboard();
+                loadMessages();
+                loadSentMessages();
+                startMessageChecking();
+                updateHeader();
+                showWelcomeMessage(false);
+                loadProfileData();
+            }
+            
+            function createAccount(e) {
+                e.preventDefault();
+                
+                const name = createName.value.trim();
+                const email = createEmail.value.trim();
+                const password = createPassword.value.trim();
+                const confirmPassword = createConfirmPassword.value.trim();
+                const country = createCountry.value.trim();
+                const desc = createDesc.value.trim();
+                
+                if (!name || !email || !password || !confirmPassword || !country) {
+                    showAlert('Please fill in all required fields', 'error');
+                    return;
+                }
+                
+                // Validate email
+                if (!email.endsWith('@hexamail.com')) {
+                    showAlert('Please use a @hexamail.com email address', 'error');
+                    return;
+                }
+                
+                // Check password match
+                if (password !== confirmPassword) {
+                    showAlert('Passwords do not match', 'error');
+                    return;
+                }
+                
+                // Check password strength
+                if (password.length < 8) {
+                    showAlert('Password must be at least 8 characters', 'error');
+                    return;
+                }
+                
+                // Check if email already exists
+                const users = JSON.parse(localStorage.getItem('hexamailUsers')) || [];
+                const emailExists = users.some(user => user.email === email);
+                
+                if (emailExists) {
+                    showAlert('This email is already registered', 'error');
+                    return;
+                }
+                
+                // Save user
+                const newUser = { 
+                    name, 
+                    email,
+                    password,
+                    country,
+                    desc 
+                };
+                users.push(newUser);
+                localStorage.setItem('hexamailUsers', JSON.stringify(users));
+                
+                // Initialize message storage
+                if (!localStorage.getItem(`hexamailMessages_${email}`)) {
+                    localStorage.setItem(`hexamailMessages_${email}`, JSON.stringify([]));
+                }
+                
+                // Initialize sent messages
+                if (!localStorage.getItem(`hexamailSentMessages_${email}`)) {
+                    localStorage.setItem(`hexamailSentMessages_${email}`, JSON.stringify([]));
+                }
+                
+                // Display email
+                generatedEmail.textContent = email;
+                
+                // Show success
+                accountCreated.classList.remove('hidden');
+                createAccountForm.classList.add('hidden');
+                
+                // Pre-fill login form for convenience
+                loginEmail.value = email;
+            }
+            
+            function showDashboard() {
+                authContainer.classList.add('hidden');
+                dashboard.classList.remove('hidden');
+            }
+            
+            function updateHeader() {
+                headerActions.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--header-gradient); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+                            ${getInitials(currentUser.name)}
+                        </div>
+                        <span>${currentUser.name}</span>
+                    </div>
+                    <button id="logout-btn" class="btn btn-outline">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                `;
+                
+                document.getElementById('logout-btn').addEventListener('click', logout);
+            }
+            
+            function logout() {
+                currentUser = null;
+                localStorage.removeItem('hexamailUser');
+                clearInterval(checkMessagesInterval);
+                
+                dashboard.classList.add('hidden');
+                authContainer.classList.remove('hidden');
+                showLoginForm();
+                
+                // Reset forms
+                loginForm.reset();
+                createAccountForm.reset();
+                accountCreated.classList.add('hidden');
+                
+                headerActions.innerHTML = '';
+            }
+            
+            function showWelcomeMessage(isReturning) {
+                const now = new Date();
+                const hours = now.getHours();
+                let greeting = 'Hello';
+                
+                if (hours < 12) greeting = 'Good morning';
+                else if (hours < 18) greeting = 'Good afternoon';
+                else greeting = 'Good evening';
+                
+                welcomeMessage.innerHTML = `
+                    <h3>${greeting}, ${currentUser.name}!</h3>
+                    <p>${isReturning ? 'Welcome back to Hexa Mail. Check your inbox for new messages.' : 'Welcome to your new Hexa Mail account! Start connecting with others now.'}</p>
+                `;
+            }
+            
+            function switchTab(tab) {
+                inboxTab.classList.add('hidden');
+                composeTab.classList.add('hidden');
+                sentTab.classList.add('hidden');
+                profileTab.classList.add('hidden');
+                
+                if (tab === 'inbox') {
+                    inboxTab.classList.remove('hidden');
+                    loadMessages();
+                } else if (tab === 'compose') {
+                    composeTab.classList.remove('hidden');
+                    sendConfirmation.classList.add('hidden');
+                    messageContent.focus();
+                } else if (tab === 'sent') {
+                    sentTab.classList.remove('hidden');
+                    loadSentMessages();
+                } else if (tab === 'profile') {
+                    profileTab.classList.remove('hidden');
+                    loadProfileForm();
+                }
+            }
+            
+            function loadMessages() {
+                if (!currentUser) return;
+                
+                const messagesKey = `hexamailMessages_${currentUser.email}`;
+                messages = JSON.parse(localStorage.getItem(messagesKey)) || [];
+                
+                // Mark all as read when loading inbox
+                messages.forEach(msg => msg.read = true);
+                localStorage.setItem(messagesKey, JSON.stringify(messages));
+                
+                // Update unread count
+                updateUnreadCount();
+                
+                if (messages.length === 0) {
+                    inboxMessages.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <h3>Your inbox is empty</h3>
+                            <p>No messages yet. Send one to get started!</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Sort by timestamp (newest first)
+                messages.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                
+                // Display messages
+                inboxMessages.innerHTML = '';
+                messages.forEach(msg => {
+                    const li = document.createElement('li');
+                    li.className = `message-item ${msg.read ? '' : 'unread'}`;
+                    li.innerHTML = `
+                        <div class="message-avatar">${getInitials(msg.senderName)}</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-sender">${msg.senderName}</span>
+                                <span class="message-time">${formatDate(msg.timestamp)}</span>
+                            </div>
+                            <div class="message-subject">${msg.subject}</div>
+                            <div class="message-preview">${msg.content.substring(0, 80)}${msg.content.length > 80 ? '...' : ''}</div>
+                        </div>
+                    `;
+                    
+                    li.addEventListener('click', () => {
+                        showMessageDetail(msg);
+                        // Add view profile button
+                        const messageDetail = document.querySelector('.message-detail');
+                        if (messageDetail) {
+                            const actions = document.createElement('div');
+                            actions.className = 'message-actions';
+                            actions.innerHTML = `
+                                <button class="btn btn-outline view-sender-profile" data-email="${msg.senderEmail}" data-name="${msg.senderName}">
+                                    <i class="fas fa-user"></i> View Sender Profile
+                                </button>
+                            `;
+                            messageDetail.appendChild(actions);
+                            
+                            // Add event listener to the new button
+                            document.querySelector('.view-sender-profile').addEventListener('click', (e) => {
+                                const email = e.currentTarget.getAttribute('data-email');
+                                const name = e.currentTarget.getAttribute('data-name');
+                                showUserProfile(email, name);
+                            });
+                        }
+                    });
+                    inboxMessages.appendChild(li);
+                });
+            }
+            
+            function loadSentMessages() {
+                if (!currentUser) return;
+                
+                const sentMessagesKey = `hexamailSentMessages_${currentUser.email}`;
+                sentMessagesData = JSON.parse(localStorage.getItem(sentMessagesKey)) || [];
+                
+                // Update sent count
+                document.getElementById('sent-count').textContent = sentMessagesData.length;
+                
+                if (sentMessagesData.length === 0) {
+                    sentMessages.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-paper-plane"></i>
+                            <h3>No sent messages</h3>
+                            <p>You haven't sent any messages yet.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Sort by timestamp (newest first)
+                sentMessagesData.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                
+                // Display messages
+                sentMessages.innerHTML = '';
+                sentMessagesData.forEach(msg => {
+                    const li = document.createElement('li');
+                    li.className = 'message-item';
+                    li.innerHTML = `
+                        <div class="message-avatar">${getInitials(msg.recipientName)}</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-sender">To: ${msg.recipientName}</span>
+                                <span class="message-time">${formatDate(msg.timestamp)}</span>
+                            </div>
+                            <div class="message-subject">${msg.subject}</div>
+                            <div class="message-preview">${msg.content.substring(0, 80)}${msg.content.length > 80 ? '...' : ''}</div>
+                        </div>
+                    `;
+                    
+                    li.addEventListener('click', () => {
+                        showMessageDetail(msg);
+                        // Add view profile button
+                        const messageDetail = document.querySelector('.message-detail');
+                        if (messageDetail) {
+                            const actions = document.createElement('div');
+                            actions.className = 'message-actions';
+                            actions.innerHTML = `
+                                <button class="btn btn-outline view-recipient-profile" data-email="${msg.recipientEmail}" data-name="${msg.recipientName}">
+                                    <i class="fas fa-user"></i> View Recipient Profile
+                                </button>
+                            `;
+                            messageDetail.appendChild(actions);
+                            
+                            // Add event listener to the new button
+                            document.querySelector('.view-recipient-profile').addEventListener('click', (e) => {
+                                const email = e.currentTarget.getAttribute('data-email');
+                                const name = e.currentTarget.getAttribute('data-name');
+                                showUserProfile(email, name);
+                            });
+                        }
+                    });
+                    sentMessages.appendChild(li);
+                });
+            }
+            
+            function showMessageDetail(msg) {
+                // Remove any existing detail view
+                document.querySelectorAll('.message-detail').forEach(el => el.remove());
+                
+                const detail = document.createElement('div');
+                detail.className = 'message-detail';
+                detail.innerHTML = `
+                    <div class="message-detail-header">
+                        <div>
+                            <h3 class="message-detail-title">${msg.subject}</h3>
+                            <p class="message-detail-meta">
+                                From: ${msg.senderName} &lt;${msg.senderEmail}&gt;<br>
+                                To: ${msg.recipientName} &lt;${msg.recipientEmail}&gt;<br>
+                                Date: ${formatDate(msg.timestamp, true)}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="message-detail-body">
+                        ${msg.content.replace(/\n/g, '<br>')}
+                    </div>
+                `;
+                
+                // Insert after the clicked message
+                const clickedItem = event.currentTarget;
+                clickedItem.parentNode.insertBefore(detail, clickedItem.nextSibling);
+                
+                // Show the detail
+                detail.style.display = 'block';
+            }
+            
+            function sendMessage(e) {
+                e.preventDefault();
+                
+                if (!currentUser) return;
+                
+                const recipientEmailValue = recipientEmail.value.trim();
+                const recipientNameValue = recipientName.value.trim();
+                const subjectValue = messageSubject.value.trim();
+                const contentValue = messageContent.value.trim();
+                
+                // Validate inputs
+                if (!recipientEmailValue || !recipientNameValue || !subjectValue || !contentValue) {
+                    showAlert('Please fill in all fields', 'error');
+                    return;
+                }
+                
+                // Check if recipient exists
+                const users = JSON.parse(localStorage.getItem('hexamailUsers')) || [];
+                const recipientExists = users.some(user => user.email === recipientEmailValue);
+                
+                if (!recipientExists) {
+                    showAlert('No user found with this email. Please check the email and try again.', 'error');
+                    return;
+                }
+                
+                // Create message object
+                const message = {
+                    senderEmail: currentUser.email,
+                    senderName: currentUser.name,
+                    recipientEmail: recipientEmailValue,
+                    recipientName: recipientNameValue,
+                    subject: subjectValue,
+                    content: contentValue,
+                    timestamp: new Date().toISOString(),
+                    read: false
+                };
+                
+                // Save message to recipient's storage
+                const recipientMessagesKey = `hexamailMessages_${recipientEmailValue}`;
+                let recipientMessages = JSON.parse(localStorage.getItem(recipientMessagesKey)) || [];
+                recipientMessages.push(message);
+                localStorage.setItem(recipientMessagesKey, JSON.stringify(recipientMessages));
+                
+                // Add to current user's sent messages
+                const sentMessagesKey = `hexamailSentMessages_${currentUser.email}`;
+                let userSentMessages = JSON.parse(localStorage.getItem(sentMessagesKey)) || [];
+                userSentMessages.push(message);
+                localStorage.setItem(sentMessagesKey, JSON.stringify(userSentMessages));
+                
+                // Update sent messages data
+                sentMessagesData = userSentMessages;
+                document.getElementById('sent-count').textContent = sentMessagesData.length;
+                
+                // Show confirmation
+                sendConfirmation.innerHTML = `
+                    <i class="fas fa-check-circle"></i> Message sent to ${recipientNameValue} (${recipientEmailValue})
+                `;
+                sendConfirmation.classList.remove('hidden');
+                
+                // Clear form
+                composeForm.reset();
+                
+                // Scroll to confirmation
+                setTimeout(() => {
+                    sendConfirmation.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+                
+                // Update sent messages if on that tab
+                if (!sentTab.classList.contains('hidden')) {
+                    loadSentMessages();
+                }
+            }
+            
+            function startMessageChecking() {
+                // Check for new messages every 3 seconds
+                checkMessagesInterval = setInterval(() => {
+                    const messagesKey = `hexamailMessages_${currentUser.email}`;
+                    const currentMessages = JSON.parse(localStorage.getItem(messagesKey)) || [];
+                    
+                    if (currentMessages.length > messages.length) {
+                        // New messages arrived
+                        if (inboxTab.classList.contains('hidden')) {
+                            // Show notification in header
+                            headerActions.innerHTML = `
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--header-gradient); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+                                        ${getInitials(currentUser.name)}
+                                    </div>
+                                    <span>${currentUser.name}</span>
+                                </div>
+                                <button id="logout-btn" class="btn btn-primary pulse">
+                                    <i class="fas fa-envelope"></i> ${currentMessages.length - messages.length} New Message${currentMessages.length - messages.length > 1 ? 's' : ''}
+                                </button>
+                            `;
+                            
+                            document.getElementById('logout-btn').addEventListener('click', () => {
+                                switchTab('inbox');
+                                loadMessages();
+                                updateHeader();
+                            });
+                        }
+                        
+                        loadMessages();
+                    }
+                }, 3000);
+            }
+            
+            function updateUnreadCount() {
+                const unreadCount = messages.filter(msg => !msg.read).length;
+                document.getElementById('inbox-count').textContent = unreadCount;
+                
+                // Update browser tab title if there are unread messages
+                document.title = unreadCount > 0 
+                    ? `(${unreadCount}) Hexa Mail` 
+                    : 'Hexa Mail';
+            }
+            
+            function loadProfileData() {
+                if (!currentUser) return;
+                
+                // Set profile avatar
+                profileAvatar.textContent = getInitials(currentUser.name);
+                profileName.textContent = currentUser.name;
+                profileEmail.textContent = currentUser.email;
+                profileDesc.textContent = currentUser.desc || 'No description provided';
+            }
+            
+            function loadProfileForm() {
+                if (!currentUser) return;
+                
+                editName.value = currentUser.name;
+                editCountry.value = currentUser.country;
+                editDesc.value = currentUser.desc || '';
+                profileEmailDisplay.textContent = currentUser.email;
+            }
+            
+            function updateProfile(e) {
+                e.preventDefault();
+                
+                const name = editName.value.trim();
+                const country = editCountry.value.trim();
+                const desc = editDesc.value.trim();
+                
+                if (!name || !country) {
+                    showAlert('Please enter your name and country', 'error');
+                    return;
+                }
+                
+                // Update current user
+                currentUser.name = name;
+                currentUser.country = country;
+                currentUser.desc = desc;
+                localStorage.setItem('hexamailUser', JSON.stringify(currentUser));
+                
+                // Update in users list
+                const users = JSON.parse(localStorage.getItem('hexamailUsers')) || [];
+                const userIndex = users.findIndex(user => user.email === currentUser.email);
+                if (userIndex !== -1) {
+                    users[userIndex] = {
+                        ...users[userIndex],
+                        name,
+                        country,
+                        desc
+                    };
+                    localStorage.setItem('hexamailUsers', JSON.stringify(users));
+                }
+                
+                // Update profile display
+                loadProfileData();
+                updateHeader();
+                
+                showAlert('Profile updated successfully!', 'success');
+            }
+            
+            function showCurrentUserProfile() {
+                showUserProfile(currentUser.email, currentUser.name);
+            }
+            
+            function showUserProfile(email, name) {
+                const users = JSON.parse(localStorage.getItem('hexamailUsers')) || [];
+                const user = users.find(u => u.email === email);
+                
+                if (!user) {
+                    showAlert('User profile not found', 'error');
+                    return;
+                }
+                
+                currentViewingProfile = user;
+                
+                // Set modal content
+                modalAvatar.textContent = getInitials(user.name);
+                modalName.textContent = user.name;
+                modalEmail.textContent = user.email;
+                modalCountry.textContent = user.country || 'Not specified';
+                modalDesc.textContent = user.desc || 'No description provided';
+                
+                // Hide email if not viewing own profile
+                if (email !== currentUser.email) {
+                    modalEmailContainer.classList.add('hidden');
+                } else {
+                    modalEmailContainer.classList.remove('hidden');
+                }
+                
+                // Show modal
+                userProfileModal.classList.add('active');
+            }
+            
+            // Helper Functions
+            function formatDate(isoString, full = false) {
+                const date = new Date(isoString);
+                if (full) {
+                    return date.toLocaleString();
+                }
+                
+                const now = new Date();
+                const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === 0) {
+                    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                } else if (diffDays === 1) {
+                    return 'Yesterday';
+                } else if (diffDays < 7) {
+                    return date.toLocaleDateString([], { weekday: 'short' });
+                } else {
+                    return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+                }
+            }
+            
+            function getInitials(name) {
+                return name.split(' ').map(part => part[0]).join('').toUpperCase();
+            }
+            
+            function showAlert(message, type = 'info') {
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type}`;
+                alert.innerHTML = `
+                    <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'}"></i>
+                    ${message}
+                `;
+                document.body.appendChild(alert);
+                
+                setTimeout(() => {
+                    alert.style.animation = 'fadeOut 0.3s';
+                    setTimeout(() => alert.remove(), 300);
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
