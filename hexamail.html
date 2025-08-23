@@ -68,14 +68,14 @@
         .header {
             background: var(--header-gradient);
             color: white;
-            padding: 1rem 2rem;
+            padding: 1rem;
             box-shadow: var(--shadow-md);
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: relative;
             z-index: 10;
-            height: 80px;
+            min-height: 80px;
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             background: linear-gradient(135deg, rgba(74, 108, 247, 0.9) 0%, rgba(140, 82, 255, 0.9) 100%);
@@ -84,17 +84,17 @@
         
         .logo {
             font-family: var(--font-heading);
-            font-size: 2rem;
+            font-size: 1.5rem;
             font-weight: 700;
             letter-spacing: 1px;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.5rem;
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
         
         .logo-icon {
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: white;
             animation: pulse 2s infinite;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
@@ -230,7 +230,7 @@
         /* Container & Card Styles */
         .container {
             max-width: 1200px;
-            margin: 2rem auto;
+            margin: 1rem auto;
             padding: 0 1rem;
         }
         
@@ -261,7 +261,7 @@
         .card-header h2 {
             font-family: var(--font-heading);
             color: var(--primary);
-            font-size: 1.75rem;
+            font-size: 1.5rem;
             text-align: center;
             position: relative;
             z-index: 1;
@@ -352,7 +352,7 @@
         /* Auth Pages */
         .auth-container {
             max-width: 500px;
-            margin: 3rem auto;
+            margin: 2rem auto;
         }
         
         .auth-switch {
@@ -404,6 +404,8 @@
             transition: var(--transition);
             position: relative;
             overflow: hidden;
+            background-size: cover;
+            background-position: center;
         }
         
         .profile-avatar::after {
@@ -590,6 +592,7 @@
             background: linear-gradient(rgba(255, 255, 255, 0.1), transparent);
             opacity: 0;
             transition: var(--transition);
+            z-index: -1;
         }
         
         .message-item:hover::before {
@@ -619,6 +622,8 @@
             flex-shrink: 0;
             font-size: 1.1rem;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            background-size: cover;
+            background-position: center;
         }
         
         .message-content {
@@ -707,12 +712,16 @@
             font-size: 1.6rem;
             color: var(--darker);
             margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
         }
         
         .message-detail-meta {
             color: var(--dark);
             font-size: 0.9rem;
             line-height: 1.6;
+            position: relative;
+            z-index: 1;
         }
         
         .message-detail-body {
@@ -875,7 +884,77 @@
             font-size: 1.05rem;
         }
         
+        /* Profile Photo Upload */
+        .profile-photo-upload {
+            position: relative;
+            width: 120px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .profile-photo-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--header-gradient);
+            background-size: cover;
+            background-position: center;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .profile-photo-preview:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-photo-upload input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .profile-photo-edit {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
         /* Responsive */
+        @media (max-width: 1024px) {
+            .dashboard {
+                grid-template-columns: 240px 1fr;
+                gap: 1rem;
+            }
+            
+            .sidebar {
+                padding: 1rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+        }
+        
         @media (max-width: 768px) {
             .dashboard {
                 grid-template-columns: 1fr;
@@ -899,6 +978,175 @@
             .header-actions {
                 width: 100%;
                 justify-content: space-between;
+            }
+            
+            .welcome-message h3 {
+                font-size: 1.4rem;
+            }
+            
+            .welcome-message p {
+                font-size: 1rem;
+            }
+            
+            .card-header h2 {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+            
+            .profile-card {
+                padding: 1rem;
+            }
+            
+            .nav-link {
+                padding: 0.75rem;
+            }
+            
+            .message-detail-title {
+                font-size: 1.4rem;
+            }
+            
+            .message-detail-body {
+                font-size: 1rem;
+            }
+            
+            .compose-actions {
+                flex-direction: column;
+            }
+            
+            .compose-actions .btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+            
+            .chat-container {
+                height: 60vh;
+            }
+            
+            .chat-main {
+                flex-direction: column;
+            }
+            
+            .chat-sidebar {
+                width: 100%;
+                height: 200px;
+                border-right: none;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            }
+            
+            .emoji-picker-container {
+                bottom: 60px;
+                right: 10px;
+                left: 10px;
+            }
+            
+            .emoji-picker {
+                width: 100% !important;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 0 auto;
+            }
+            
+            .profile-info-item {
+                flex-direction: column;
+            }
+            
+            .profile-info-label {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+            
+            .auth-container {
+                margin: 1rem auto;
+            }
+            
+            .card-header, .card-body {
+                padding: 1rem;
+            }
+            
+            .btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .form-control {
+                padding: 0.8rem 1rem;
+            }
+            
+            .profile-avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8rem;
+            }
+            
+            .profile-name {
+                font-size: 1.2rem;
+            }
+            
+            .message-item {
+                padding: 1rem;
+            }
+            
+            .message-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            .message-sender {
+                font-size: 1rem;
+            }
+            
+            .message-subject {
+                font-size: 1rem;
+            }
+            
+            .message-detail {
+                padding: 1rem;
+            }
+            
+            .message-detail-title {
+                font-size: 1.2rem;
+            }
+            
+            .message-detail-meta {
+                font-size: 0.8rem;
+            }
+            
+            .message-actions {
+                flex-direction: column;
+            }
+            
+            .chat-header {
+                padding: 0.75rem 1rem;
+            }
+            
+            .chat-title {
+                font-size: 1.2rem;
+            }
+            
+            .chat-input-container {
+                padding: 0.75rem;
+            }
+            
+            .chat-input-action {
+                width: 36px;
+                height: 36px;
+            }
+            
+            .chat-send {
+                width: 36px;
+                height: 36px;
             }
         }
         
@@ -1150,6 +1398,553 @@
             font-size: 0.9rem;
             border-radius: 20px;
         }
+
+        /* Chat-specific styles */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 75vh;
+            background-color: var(--glass-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--glass-shadow);
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        .chat-header {
+            padding: 1rem 1.5rem;
+            background: var(--header-gradient);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .chat-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .chat-participants {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .chat-main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .chat-sidebar {
+            width: 320px;
+            border-right: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .chat-search {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .chat-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+        
+        .chat-item {
+            padding: 0.75rem;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: var(--transition);
+            margin-bottom: 0.25rem;
+        }
+        
+        .chat-item:hover {
+            background-color: rgba(74, 108, 247, 0.1);
+        }
+        
+        .chat-item.active {
+            background-color: rgba(74, 108, 247, 0.2);
+        }
+        
+        .chat-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--header-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .chat-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .chat-name {
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .chat-preview {
+            font-size: 0.8rem;
+            color: var(--dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .chat-unread {
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-messages-header {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .chat-current {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .chat-messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            background-color: rgba(245, 245, 245, 0.5);
+        }
+        
+        .message {
+            max-width: 75%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.3s;
+        }
+        
+        .message-sent {
+            align-self: flex-end;
+            background-color: var(--primary-light);
+            border-bottom-right-radius: 0.25rem;
+        }
+        
+        .message-received {
+            align-self: flex-start;
+            background-color: white;
+            border-bottom-left-radius: 0.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+            color: var(--primary);
+        }
+        
+        .message-content {
+            word-break: break-word;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--dark);
+            align-self: flex-end;
+            margin-top: 0.25rem;
+        }
+        
+        .message-img {
+            max-width: 100%;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .chat-input-container {
+            padding: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+        
+        .chat-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .chat-input-action {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+        
+        .chat-input-action:hover {
+            background-color: var(--gray);
+            color: var(--primary);
+        }
+        
+        .chat-input {
+            flex: 1;
+            border: 1px solid var(--gray-dark);
+            border-radius: 1.5rem;
+            padding: 0.75rem 1rem;
+            resize: none;
+            max-height: 120px;
+            font-family: var(--font-main);
+            transition: var(--transition);
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-light);
+        }
+        
+        .chat-send {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary);
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .chat-send:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05);
+        }
+        
+        .emoji-picker-container {
+            position: absolute;
+            bottom: 70px;
+            right: 20px;
+            z-index: 100;
+            display: none;
+        }
+        
+        .emoji-picker-container.active {
+            display: block;
+        }
+        
+        .chat-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--dark);
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .chat-empty i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--gray-dark);
+        }
+        
+        .group-create {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .group-member-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .group-member {
+            background-color: var(--primary-light);
+            padding: 0.25rem 0.5rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .group-member-remove {
+            cursor: pointer;
+            color: var(--error);
+        }
+        
+        .image-preview {
+            position: relative;
+            display: inline-block;
+            margin: 0.5rem;
+        }
+        
+        .image-preview img {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 0.5rem;
+        }
+        
+        .image-preview-remove {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--error);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .chat-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-slow);
+        }
+        
+        .chat-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .chat-modal-content {
+            background: var(--glass-bg);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .chat-modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(240, 244, 255, 0.8), rgba(230, 235, 250, 0.8));
+        }
+        
+        .chat-modal-header h3 {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            font-size: 1.6rem;
+        }
+        
+        .chat-modal-body {
+            padding: 1.5rem;
+        }
+        
+        .user-search-results {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 1rem;
+            border: 1px solid var(--gray);
+            border-radius: var(--border-radius-sm);
+            padding: 0.5rem;
+        }
+        
+        .user-search-item {
+            padding: 0.75rem;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: var(--transition);
+        }
+        
+        .user-search-item:hover {
+            background-color: rgba(74, 108, 247, 0.1);
+        }
+        
+        .chat-info-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-slow);
+        }
+        
+        .chat-info-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .chat-info-content {
+            background: var(--glass-bg);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .chat-info-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(240, 244, 255, 0.8), rgba(230, 235, 250, 0.8));
+        }
+        
+        .chat-info-body {
+            padding: 1.5rem;
+        }
+        
+        .chat-member-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .chat-member-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .chat-member-actions button {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+        }
+        
+        .image-view-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-slow);
+        }
+        
+        .image-view-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .image-view-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .image-view-content img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .image-view-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.5);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
     </style>
 </head>
 <body>
@@ -1271,8 +2066,14 @@
                 <div class="sidebar">
                     <!-- Profile Card -->
                     <div class="profile-card">
-                        <div class="profile-avatar" id="profile-avatar">
-                            <!-- Filled with initials -->
+                        <div class="profile-photo-upload" id="profile-photo-upload">
+                            <div class="profile-photo-preview" id="profile-photo-preview">
+                                <!-- Initials will be shown if no photo -->
+                            </div>
+                            <input type="file" id="profile-photo-input" accept="image/*">
+                            <div class="profile-photo-edit">
+                                <i class="fas fa-camera"></i>
+                            </div>
                         </div>
                         <h3 class="profile-name" id="profile-name"></h3>
                         <div class="profile-email" id="profile-email"></div>
@@ -1295,6 +2096,13 @@
                             <a href="#" class="nav-link" data-tab="compose">
                                 <i class="fas fa-pen"></i>
                                 <span>Compose</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-tab="chat">
+                                <i class="fas fa-comments"></i>
+                                <span>Live Chat</span>
+                                <span class="badge badge-primary ml-auto" id="chat-count">0</span>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -1343,7 +2151,7 @@
                                 <input type="email" id="recipient-email" class="form-control" placeholder="Enter recipient's email" required>
                             </div>
                             <div class="form-group">
-                                <label for="recipient-name" class="form-label">Recipient Name</label>
+                                <label for "recipient-name" class="form-label">Recipient Name</label>
                                 <input type="text" id="recipient-name" class="form-control" placeholder="Enter recipient's name" required>
                             </div>
                             <div class="form-group">
@@ -1366,6 +2174,85 @@
                         
                         <div id="send-confirmation" class="hidden" style="background-color: var(--success); color: white; padding: 1rem; border-radius: 0.5rem; margin-top: 1.5rem; animation: fadeIn 0.3s;">
                             <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Tab -->
+                    <div id="chat-tab" class="hidden">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="section-title">
+                                <i class="fas fa-comments"></i> Live Chat
+                            </h2>
+                            <div>
+                                <button id="new-chat-btn" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> New Chat
+                                </button>
+                                <button id="new-group-btn" class="btn btn-secondary ml-2">
+                                    <i class="fas fa-users"></i> New Group
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-container">
+                            <div class="chat-header">
+                                <div class="chat-title">Hexa Chat</div>
+                                <div class="chat-participants" id="chat-participants">
+                                    <i class="fas fa-users"></i>
+                                    <span id="participant-count">0 participants</span>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-main">
+                                <div class="chat-sidebar">
+                                    <div class="chat-search">
+                                        <input type="text" class="form-control" placeholder="Search chats..." id="chat-search">
+                                    </div>
+                                    <div class="chat-list" id="chat-list">
+                                        <!-- Chat list will be populated here -->
+                                    </div>
+                                </div>
+                                
+                                <div class="chat-messages">
+                                    <div class="chat-messages-header">
+                                        <div class="chat-current" id="current-chat-info">
+                                            <i class="fas fa-comment"></i>
+                                            <span>Select a chat to start messaging</span>
+                                        </div>
+                                        <div class="chat-actions">
+                                            <button class="btn-icon" id="chat-info-btn">
+                                                <i class="fas fa-info-circle"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="chat-messages-container" id="chat-messages-container">
+                                        <div class="chat-empty">
+                                            <i class="fas fa-comments"></i>
+                                            <h3>No chat selected</h3>
+                                            <p>Select a chat from the sidebar or start a new conversation</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="chat-input-container">
+                                        <div class="chat-input-wrapper">
+                                            <div class="chat-input-action" id="emoji-btn">
+                                                <i class="fas fa-smile"></i>
+                                            </div>
+                                            <div class="chat-input-action" id="image-btn">
+                                                <i class="fas fa-image"></i>
+                                                <input type="file" id="image-input" accept="image/*" style="display: none;">
+                                            </div>
+                                            <textarea class="chat-input" id="chat-input" placeholder="Type a message..." rows="1"></textarea>
+                                            <div class="chat-send" id="chat-send">
+                                                <i class="fas fa-paper-plane"></i>
+                                            </div>
+                                        </div>
+                                        <div class="emoji-picker-container" id="emoji-picker-container">
+                                            <!-- Emoji picker will be inserted here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     
@@ -1427,7 +2314,7 @@
             </div>
             <div class="modal-body">
                 <div class="text-center mb-4">
-                    <div class="profile-avatar" style="width: 100px; height: 100px; font-size: 2.5rem; margin: 0 auto 1rem;" id="modal-avatar">
+                    <div class="profile-photo-preview" id="modal-profile-photo" style="width: 100px; height: 100px; font-size: 2.5rem; margin: 0 auto 1rem;">
                         <!-- Filled dynamically -->
                     </div>
                     <h3 style="font-family: var(--font-heading);" id="modal-name"></h3>
@@ -1446,12 +2333,92 @@
                         <div class="profile-info-value" id="modal-desc"></div>
                     </div>
                 </div>
-              
+            </div>
+        </div>
+    </div>
+    
+    <!-- New Chat Modal -->
+    <div class="chat-modal" id="new-chat-modal">
+        <div class="chat-modal-content">
+            <div class="chat-modal-header">
+                <h3>Start New Chat</h3>
+                <button class="btn-icon" id="close-new-chat-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-modal-body">
+                <div class="form-group">
+                    <label for="user-search" class="form-label">Search Users</label>
+                    <input type="text" id="user-search" class="form-control" placeholder="Search by name or email">
+                </div>
+                <div class="user-search-results" id="user-search-results">
+                    <!-- Search results will appear here -->
                 </div>
             </div>
         </div>
     </div>
     
+    <!-- New Group Modal -->
+    <div class="chat-modal" id="new-group-modal">
+        <div class="chat-modal-content">
+            <div class="chat-modal-header">
+                <h3>Create New Group</h3>
+                <button class="btn-icon" id="close-new-group-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-modal-body">
+                <div class="form-group">
+                    <label for="group-name" class="form-label">Group Name</label>
+                    <input type="text" id="group-name" class="form-control" placeholder="Enter group name">
+                </div>
+                <div class="form-group">
+                    <label for="group-user-search" class="form-label">Add Participants</label>
+                    <input type="text" id="group-user-search" class="form-control" placeholder="Search users to add">
+                </div>
+                <div class="group-member-list" id="group-members-list">
+                    <!-- Group members will appear here -->
+                </div>
+                <div class="user-search-results" id="group-user-search-results">
+                    <!-- Search results will appear here -->
+                </div>
+                <div class="text-center mt-4">
+                    <button id="create-group-btn" class="btn btn-primary">
+                        <i class="fas fa-users"></i> Create Group
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Chat Info Modal -->
+    <div class="chat-info-modal" id="chat-info-modal">
+        <div class="chat-info-content">
+            <div class="chat-info-header">
+                <h3>Chat Info</h3>
+                <button class="btn-icon" id="close-chat-info-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-info-body">
+                <div id="chat-info-content">
+                    <!-- Chat info will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Image View Modal -->
+    <div class="image-view-modal" id="image-view-modal">
+        <div class="image-view-content">
+            <img id="modal-image" src="" alt="Chat image">
+        </div>
+        <div class="image-view-close" id="close-image-modal">
+            <i class="fas fa-times"></i>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1.14.0/index.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // DOM Elements
@@ -1493,6 +2460,7 @@
             const sidebarLinks = document.querySelectorAll('.nav-link');
             const inboxTab = document.getElementById('inbox-tab');
             const composeTab = document.getElementById('compose-tab');
+            const chatTab = document.getElementById('chat-tab');
             const sentTab = document.getElementById('sent-tab');
             const profileTab = document.getElementById('profile-tab');
             const inboxMessages = document.getElementById('inbox-messages');
@@ -1500,7 +2468,9 @@
             const refreshInbox = document.getElementById('refresh-inbox');
             
             // Profile Elements
-            const profileAvatar = document.getElementById('profile-avatar');
+            const profilePhotoUpload = document.getElementById('profile-photo-upload');
+            const profilePhotoPreview = document.getElementById('profile-photo-preview');
+            const profilePhotoInput = document.getElementById('profile-photo-input');
             const profileName = document.getElementById('profile-name');
             const profileEmail = document.getElementById('profile-email');
             const profileDesc = document.getElementById('profile-desc');
@@ -1519,16 +2489,53 @@
             const messageContent = document.getElementById('message-content');
             const sendConfirmation = document.getElementById('send-confirmation');
             
+            // Chat Elements
+            const newChatBtn = document.getElementById('new-chat-btn');
+            const newGroupBtn = document.getElementById('new-group-btn');
+            const chatList = document.getElementById('chat-list');
+            const chatMessagesContainer = document.getElementById('chat-messages-container');
+            const chatInput = document.getElementById('chat-input');
+            const chatSend = document.getElementById('chat-send');
+            const emojiBtn = document.getElementById('emoji-btn');
+            const imageBtn = document.getElementById('image-btn');
+            const imageInput = document.getElementById('image-input');
+            const emojiPickerContainer = document.getElementById('emoji-picker-container');
+            const currentChatInfo = document.getElementById('current-chat-info');
+            const participantCount = document.getElementById('participant-count');
+            const chatInfoBtn = document.getElementById('chat-info-btn');
+            const chatSearch = document.getElementById('chat-search');
+            
             // Modal Elements
             const userProfileModal = document.getElementById('user-profile-modal');
             const closeProfileModal = document.getElementById('close-profile-modal');
-            const modalAvatar = document.getElementById('modal-avatar');
+            const modalProfilePhoto = document.getElementById('modal-profile-photo');
             const modalName = document.getElementById('modal-name');
             const modalEmail = document.getElementById('modal-email');
             const modalEmailContainer = document.getElementById('modal-email-container');
             const modalCountry = document.getElementById('modal-country');
             const modalDesc = document.getElementById('modal-desc');
-            const sendMessageToUser = document.getElementById('send-message-to-user');
+            
+            // Chat Modals
+            const newChatModal = document.getElementById('new-chat-modal');
+            const closeNewChatModal = document.getElementById('close-new-chat-modal');
+            const userSearch = document.getElementById('user-search');
+            const userSearchResults = document.getElementById('user-search-results');
+            
+            const newGroupModal = document.getElementById('new-group-modal');
+            const closeNewGroupModal = document.getElementById('close-new-group-modal');
+            const groupName = document.getElementById('group-name');
+            const groupUserSearch = document.getElementById('group-user-search');
+            const groupUserSearchResults = document.getElementById('group-user-search-results');
+            const groupMembersList = document.getElementById('group-members-list');
+            const createGroupBtn = document.getElementById('create-group-btn');
+            
+            const chatInfoModal = document.getElementById('chat-info-modal');
+            const closeChatInfoModal = document.getElementById('close-chat-info-modal');
+            const chatInfoContent = document.getElementById('chat-info-content');
+            
+            const imageViewModal = document.getElementById('image-view-modal');
+            const modalImage = document.getElementById('modal-image');
+            const closeImageModal = document.getElementById('close-image-modal');
             
             // State
             let currentUser = null;
@@ -1536,6 +2543,12 @@
             let sentMessagesData = [];
             let checkMessagesInterval = null;
             let currentViewingProfile = null;
+            
+            // Chat State
+            let chats = [];
+            let currentChat = null;
+            let chatCheckInterval = null;
+            let emojiPicker = null;
             
             // Initialize
             checkAuthState();
@@ -1578,6 +2591,7 @@
                 composeForm.addEventListener('submit', sendMessage);
                 
                 // Profile Actions
+                profilePhotoInput.addEventListener('change', handleProfilePhotoUpload);
                 viewProfileBtn.addEventListener('click', showCurrentUserProfile);
                 profileForm.addEventListener('submit', updateProfile);
                 
@@ -1586,20 +2600,60 @@
                     userProfileModal.classList.remove('active');
                 });
                 
-                sendMessageToUser.addEventListener('click', () => {
-                    userProfileModal.classList.remove('active');
-                    switchTab('compose');
-                    recipientEmail.value = currentViewingProfile.email;
-                    recipientName.value = currentViewingProfile.name;
-                    messageSubject.focus();
-                });
-                
                 // Close modal when clicking outside
                 userProfileModal.addEventListener('click', (e) => {
                     if (e.target === userProfileModal) {
                         userProfileModal.classList.remove('active');
                     }
                 });
+                
+                // Chat Actions
+                newChatBtn.addEventListener('click', () => newChatModal.classList.add('active'));
+                closeNewChatModal.addEventListener('click', () => newChatModal.classList.remove('active'));
+                
+                newGroupBtn.addEventListener('click', () => newGroupModal.classList.add('active'));
+                closeNewGroupModal.addEventListener('click', () => newGroupModal.classList.remove('active'));
+                
+                userSearch.addEventListener('input', searchUsers);
+                groupUserSearch.addEventListener('input', searchUsersForGroup);
+                
+                chatSend.addEventListener('click', sendChatMessage);
+                chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        sendChatMessage();
+                    }
+                });
+                
+                emojiBtn.addEventListener('click', toggleEmojiPicker);
+                imageBtn.addEventListener('click', () => imageInput.click());
+                imageInput.addEventListener('change', handleImageUpload);
+                
+                chatInfoBtn.addEventListener('click', showChatInfo);
+                closeChatInfoModal.addEventListener('click', () => chatInfoModal.classList.remove('active'));
+                
+                createGroupBtn.addEventListener('click', createGroup);
+                
+                closeImageModal.addEventListener('click', () => imageViewModal.classList.remove('active'));
+                
+                // Close modals when clicking outside
+                newChatModal.addEventListener('click', (e) => {
+                    if (e.target === newChatModal) newChatModal.classList.remove('active');
+                });
+                
+                newGroupModal.addEventListener('click', (e) => {
+                    if (e.target === newGroupModal) newGroupModal.classList.remove('active');
+                });
+                
+                chatInfoModal.addEventListener('click', (e) => {
+                    if (e.target === chatInfoModal) chatInfoModal.classList.remove('active');
+                });
+                
+                imageViewModal.addEventListener('click', (e) => {
+                    if (e.target === imageViewModal) imageViewModal.classList.remove('active');
+                });
+                
+                chatSearch.addEventListener('input', filterChats);
             }
             
             function togglePasswordVisibility(passwordField, toggleIcon) {
@@ -1647,6 +2701,8 @@
                     updateHeader();
                     showWelcomeMessage(true);
                     loadProfileData();
+                    loadChats();
+                    startChatChecking();
                 }
             }
             
@@ -1705,6 +2761,8 @@
                 updateHeader();
                 showWelcomeMessage(false);
                 loadProfileData();
+                loadChats();
+                startChatChecking();
             }
             
             function createAccount(e) {
@@ -1755,7 +2813,8 @@
                     email,
                     password,
                     country,
-                    desc 
+                    desc,
+                    profilePhoto: null
                 };
                 users.push(newUser);
                 localStorage.setItem('hexamailUsers', JSON.stringify(users));
@@ -1768,6 +2827,11 @@
                 // Initialize sent messages
                 if (!localStorage.getItem(`hexamailSentMessages_${email}`)) {
                     localStorage.setItem(`hexamailSentMessages_${email}`, JSON.stringify([]));
+                }
+                
+                // Initialize chat storage
+                if (!localStorage.getItem(`hexamailChats_${email}`)) {
+                    localStorage.setItem(`hexamailChats_${email}`, JSON.stringify([]));
                 }
                 
                 // Display email
@@ -1789,7 +2853,7 @@
             function updateHeader() {
                 headerActions.innerHTML = `
                     <div style="display: flex; align-items: center; gap: 0.75rem;">
-                        <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--header-gradient); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+                        <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--header-gradient); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; background-size: cover; background-position: center;" id="header-avatar">
                             ${getInitials(currentUser.name)}
                         </div>
                         <span>${currentUser.name}</span>
@@ -1799,6 +2863,12 @@
                     </button>
                 `;
                 
+                // Update header avatar if profile photo exists
+                if (currentUser.profilePhoto) {
+                    document.getElementById('header-avatar').style.backgroundImage = `url(${currentUser.profilePhoto})`;
+                    document.getElementById('header-avatar').textContent = '';
+                }
+                
                 document.getElementById('logout-btn').addEventListener('click', logout);
             }
             
@@ -1806,6 +2876,7 @@
                 currentUser = null;
                 localStorage.removeItem('hexamailUser');
                 clearInterval(checkMessagesInterval);
+                clearInterval(chatCheckInterval);
                 
                 dashboard.classList.add('hidden');
                 authContainer.classList.remove('hidden');
@@ -1837,6 +2908,7 @@
             function switchTab(tab) {
                 inboxTab.classList.add('hidden');
                 composeTab.classList.add('hidden');
+                chatTab.classList.add('hidden');
                 sentTab.classList.add('hidden');
                 profileTab.classList.add('hidden');
                 
@@ -1847,6 +2919,9 @@
                     composeTab.classList.remove('hidden');
                     sendConfirmation.classList.add('hidden');
                     messageContent.focus();
+                } else if (tab === 'chat') {
+                    chatTab.classList.remove('hidden');
+                    loadChats();
                 } else if (tab === 'sent') {
                     sentTab.classList.remove('hidden');
                     loadSentMessages();
@@ -2113,7 +3188,7 @@
                             // Show notification in header
                             headerActions.innerHTML = `
                                 <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--header-gradient); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+                                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--header-gradient); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; background-size: cover; background-position: center;" id="header-avatar">
                                         ${getInitials(currentUser.name)}
                                     </div>
                                     <span>${currentUser.name}</span>
@@ -2122,6 +3197,12 @@
                                     <i class="fas fa-envelope"></i> ${currentMessages.length - messages.length} New Message${currentMessages.length - messages.length > 1 ? 's' : ''}
                                 </button>
                             `;
+                            
+                            // Update header avatar if profile photo exists
+                            if (currentUser.profilePhoto) {
+                                document.getElementById('header-avatar').style.backgroundImage = `url(${currentUser.profilePhoto})`;
+                                document.getElementById('header-avatar').textContent = '';
+                            }
                             
                             document.getElementById('logout-btn').addEventListener('click', () => {
                                 switchTab('inbox');
@@ -2149,10 +3230,51 @@
                 if (!currentUser) return;
                 
                 // Set profile avatar
-                profileAvatar.textContent = getInitials(currentUser.name);
+                if (currentUser.profilePhoto) {
+                    profilePhotoPreview.style.backgroundImage = `url(${currentUser.profilePhoto})`;
+                    profilePhotoPreview.textContent = '';
+                } else {
+                    profilePhotoPreview.style.backgroundImage = 'none';
+                    profilePhotoPreview.textContent = getInitials(currentUser.name);
+                }
+                
                 profileName.textContent = currentUser.name;
                 profileEmail.textContent = currentUser.email;
                 profileDesc.textContent = currentUser.desc || 'No description provided';
+            }
+            
+            function handleProfilePhotoUpload(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                if (!file.type.startsWith('image/')) {
+                    showAlert('Please select an image file', 'error');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const imageData = event.target.result;
+                    
+                    // Update current user
+                    currentUser.profilePhoto = imageData;
+                    localStorage.setItem('hexamailUser', JSON.stringify(currentUser));
+                    
+                    // Update in users list
+                    const users = JSON.parse(localStorage.getItem('hexamailUsers')) || [];
+                    const userIndex = users.findIndex(user => user.email === currentUser.email);
+                    if (userIndex !== -1) {
+                        users[userIndex].profilePhoto = imageData;
+                        localStorage.setItem('hexamailUsers', JSON.stringify(users));
+                    }
+                    
+                    // Update profile display
+                    loadProfileData();
+                    updateHeader();
+                    
+                    showAlert('Profile photo updated successfully!', 'success');
+                };
+                reader.readAsDataURL(file);
             }
             
             function loadProfileForm() {
@@ -2218,7 +3340,14 @@
                 currentViewingProfile = user;
                 
                 // Set modal content
-                modalAvatar.textContent = getInitials(user.name);
+                if (user.profilePhoto) {
+                    modalProfilePhoto.style.backgroundImage = `url(${user.profilePhoto})`;
+                    modalProfilePhoto.textContent = '';
+                } else {
+                    modalProfilePhoto.style.backgroundImage = 'none';
+                    modalProfilePhoto.textContent = getInitials(user.name);
+                }
+                
                 modalName.textContent = user.name;
                 modalEmail.textContent = user.email;
                 modalCountry.textContent = user.country || 'Not specified';
@@ -2233,6 +3362,661 @@
                 
                 // Show modal
                 userProfileModal.classList.add('active');
+            }
+            
+            // Chat Functions
+            function loadChats() {
+                if (!currentUser) return;
+                
+                const chatsKey = `hexamailChats_${currentUser.email}`;
+                chats = JSON.parse(localStorage.getItem(chatsKey)) || [];
+                
+                // Update chat count
+                const unreadChats = chats.filter(chat => chat.unreadCount > 0).length;
+                document.getElementById('chat-count').textContent = unreadChats;
+                
+                if (chats.length === 0) {
+                    chatList.innerHTML = `
+                        <div class="empty-state" style="padding: 2rem 1rem;">
+                            <i class="fas fa-comments"></i>
+                            <h3>No chats yet</h3>
+                            <p>Start a new conversation to begin chatting</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Sort by last message timestamp (newest first)
+                chats.sort((a, b) => new Date(b.lastMessageTimestamp || b.createdAt) - new Date(a.lastMessageTimestamp || a.createdAt));
+                
+                // Display chats
+                chatList.innerHTML = '';
+                chats.forEach(chat => {
+                    const li = document.createElement('div');
+                    li.className = `chat-item ${currentChat && currentChat.id === chat.id ? 'active' : ''}`;
+                    
+                    // Get chat name and avatar
+                    let chatName, chatAvatar, chatAvatarStyle = '';
+                    if (chat.type === 'direct') {
+                        const otherUser = chat.participants.find(p => p.email !== currentUser.email);
+                        chatName = otherUser.name;
+                        
+                        // Check if other user has a profile photo
+                        const users = JSON.parse(localStorage.getItem('hexamailUsers')) || [];
+                        const otherUserData = users.find(u => u.email === otherUser.email);
+                        
+                        if (otherUserData && otherUserData.profilePhoto) {
+                            chatAvatarStyle = `style="background-image: url(${otherUserData.profilePhoto}); color: transparent;"`;
+                        } else {
+                            chatAvatar = getInitials(otherUser.name);
+                        }
+                    } else {
+                        chatName = chat.name;
+                        chatAvatar = getInitials(chat.name);
+                    }
+                    
+                    li.innerHTML = `
+                        <div class="chat-avatar" ${chatAvatarStyle}>${chatAvatar || ''}</div>
+                        <div class="chat-info">
+                            <div class="chat-name">${chatName}</div>
+                            <div class="chat-preview">${chat.lastMessage || 'No messages yet'}</div>
+                        </div>
+                        ${chat.unreadCount > 0 ? `<div class="chat-unread">${chat.unreadCount}</div>` : ''}
+                    `;
+                    
+                    li.addEventListener('click', () => {
+                        selectChat(chat);
+                    });
+                    
+                    chatList.appendChild(li);
+                });
+            }
+            
+            function selectChat(chat) {
+                currentChat = chat;
+                
+                // Update UI to show selected chat
+                document.querySelectorAll('.chat-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                event.currentTarget.classList.add('active');
+                
+                // Load chat messages
+                loadChatMessages(chat);
+                
+                // Update current chat info
+                if (chat.type === 'direct') {
+                    const otherUser = chat.participants.find(p => p.email !== currentUser.email);
+                    
+                    // Check if other user has a profile photo
+                    const users = JSON.parse(localStorage.getItem('hexamailUsers')) || [];
+                    const otherUserData = users.find(u => u.email === otherUser.email);
+                    
+                    let avatarStyle = '';
+                    let avatarContent = getInitials(otherUser.name);
+                    
+                    if (otherUserData && otherUserData.profilePhoto) {
+                        avatarStyle = `style="background-image: url(${otherUserData.profilePhoto}); color: transparent;"`;
+                        avatarContent = '';
+                    }
+                    
+                    currentChatInfo.innerHTML = `
+                        <div class="chat-avatar" ${avatarStyle}>${avatarContent}</div>
+                        <div>
+                            <div class="chat-name">${otherUser.name}</div>
+                            <div class="chat-preview">${otherUser.email}</div>
+                        </div>
+                    `;
+                    participantCount.textContent = '2 participants';
+                } else {
+                    currentChatInfo.innerHTML = `
+                        <div class="chat-avatar">${getInitials(chat.name)}</div>
+                        <div>
+                            <div class="chat-name">${chat.name}</div>
+                            <div class="chat-preview">${chat.participants.length} participants</div>
+                        </div>
+                    `;
+                    participantCount.textContent = `${chat.participants.length} participants`;
+                }
+                
+                // Mark as read
+                markChatAsRead(chat.id);
+            }
+            
+            function loadChatMessages(chat) {
+                const messagesKey = `hexamailChatMessages_${chat.id}`;
+                const messages = JSON.parse(localStorage.getItem(messagesKey)) || [];
+                
+                if (messages.length === 0) {
+                    chatMessagesContainer.innerHTML = `
+                        <div class="chat-empty">
+                            <i class="fas fa-comments"></i>
+                            <h3>No messages yet</h3>
+                            <p>Send a message to start the conversation</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Display messages
+                chatMessagesContainer.innerHTML = '';
+                messages.forEach(msg => {
+                    const messageEl = document.createElement('div');
+                    messageEl.className = `message ${msg.senderEmail === currentUser.email ? 'message-sent' : 'message-received'}`;
+                    
+                    let senderName = '';
+                    if (msg.senderEmail !== currentUser.email) {
+                        const sender = chat.participants.find(p => p.email === msg.senderEmail);
+                        senderName = sender ? sender.name : 'Unknown';
+                    }
+                    
+                    messageEl.innerHTML = `
+                        ${msg.senderEmail !== currentUser.email ? `<div class="message-sender">${senderName}</div>` : ''}
+                        <div class="message-content">${msg.content}</div>
+                        ${msg.image ? `<img src="${msg.image}" class="message-img" alt="Shared image">` : ''}
+                        <div class="message-time">${formatDate(msg.timestamp, true)}</div>
+                    `;
+                    
+                    // Add click event for images
+                    if (msg.image) {
+                        const img = messageEl.querySelector('.message-img');
+                        img.addEventListener('click', () => {
+                            modalImage.src = msg.image;
+                            imageViewModal.classList.add('active');
+                        });
+                    }
+                    
+                    chatMessagesContainer.appendChild(messageEl);
+                });
+                
+                // Scroll to bottom
+                chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+            }
+            
+            function sendChatMessage() {
+                if (!currentChat || !chatInput.value.trim()) return;
+                
+                const message = {
+                    id: generateId(),
+                    senderEmail: currentUser.email,
+                    content: chatInput.value.trim(),
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Save message to chat
+                const messagesKey = `hexamailChatMessages_${currentChat.id}`;
+                const messages = JSON.parse(localStorage.getItem(messagesKey)) || [];
+                messages.push(message);
+                localStorage.setItem(messagesKey, JSON.stringify(messages));
+                
+                // Update chat last message
+                const chatsKey = `hexamailChats_${currentUser.email}`;
+                let chats = JSON.parse(localStorage.getItem(chatsKey)) || [];
+                const chatIndex = chats.findIndex(c => c.id === currentChat.id);
+                
+                if (chatIndex !== -1) {
+                    chats[chatIndex].lastMessage = message.content;
+                    chats[chatIndex].lastMessageTimestamp = message.timestamp;
+                    localStorage.setItem(chatsKey, JSON.stringify(chats));
+                }
+                
+                // Notify other participants (in a real app, this would use WebSockets)
+                notifyChatParticipants(currentChat, message);
+                
+                // Clear input
+                chatInput.value = '';
+                
+                // Reload messages
+                loadChatMessages(currentChat);
+            }
+            
+            function notifyChatParticipants(chat, message) {
+                // In a real application, this would use WebSockets to notify other participants
+                // For this demo, we'll just update the other users' chat data directly
+                
+                chat.participants.forEach(participant => {
+                    if (participant.email !== currentUser.email) {
+                        // Update the participant's chat list
+                        const participantChatsKey = `hexamailChats_${participant.email}`;
+                        let participantChats = JSON.parse(localStorage.getItem(participantChatsKey)) || [];
+                        
+                        const participantChatIndex = participantChats.findIndex(c => c.id === chat.id);
+                        
+                        if (participantChatIndex !== -1) {
+                            participantChats[participantChatIndex].lastMessage = message.content;
+                            participantChats[participantChatIndex].lastMessageTimestamp = message.timestamp;
+                            participantChats[participantChatIndex].unreadCount = (participantChats[participantChatIndex].unreadCount || 0) + 1;
+                        } else {
+                            // This shouldn't happen in a properly implemented chat system
+                            participantChats.push({
+                                ...chat,
+                                lastMessage: message.content,
+                                lastMessageTimestamp: message.timestamp,
+                                unreadCount: 1
+                            });
+                        }
+                        
+                        localStorage.setItem(participantChatsKey, JSON.stringify(participantChats));
+                    }
+                });
+            }
+            
+            function markChatAsRead(chatId) {
+                const chatsKey = `hexamailChats_${currentUser.email}`;
+                let chats = JSON.parse(localStorage.getItem(chatsKey)) || [];
+                
+                const chatIndex = chats.findIndex(c => c.id === chatId);
+                
+                if (chatIndex !== -1 && chats[chatIndex].unreadCount > 0) {
+                    chats[chatIndex].unreadCount = 0;
+                    localStorage.setItem(chatsKey, JSON.stringify(chats));
+                    
+                    // Update UI
+                    loadChats();
+                }
+            }
+            
+            function searchUsers() {
+                const query = userSearch.value.trim().toLowerCase();
+                
+                if (!query) {
+                    userSearchResults.innerHTML = '';
+                    return;
+                }
+                
+                const users = JSON.parse(localStorage.getItem('hexamailUsers')) || [];
+                const filteredUsers = users.filter(user => 
+                    user.email !== currentUser.email && 
+                    (user.name.toLowerCase().includes(query) || user.email.toLowerCase().includes(query))
+                );
+                
+                displayUserSearchResults(filteredUsers, userSearchResults, (user) => {
+                    // Start a direct chat with this user
+                    startDirectChat(user);
+                    newChatModal.classList.remove('active');
+                });
+            }
+            
+            function searchUsersForGroup() {
+                const query = groupUserSearch.value.trim().toLowerCase();
+                
+                if (!query) {
+                    groupUserSearchResults.innerHTML = '';
+                    return;
+                }
+                
+                const users = JSON.parse(localStorage.getItem('hexamailUsers')) || [];
+                const filteredUsers = users.filter(user => 
+                    user.email !== currentUser.email && 
+                    (user.name.toLowerCase().includes(query) || user.email.toLowerCase().includes(query))
+                );
+                
+                displayUserSearchResults(filteredUsers, groupUserSearchResults, (user) => {
+                    // Add user to group members list
+                    addUserToGroup(user);
+                });
+            }
+            
+            function displayUserSearchResults(users, container, clickHandler) {
+                if (users.length === 0) {
+                    container.innerHTML = '<div class="text-center" style="padding: 1rem; color: var(--dark);">No users found</div>';
+                    return;
+                }
+                
+                container.innerHTML = '';
+                users.forEach(user => {
+                    const div = document.createElement('div');
+                    div.className = 'user-search-item';
+                    
+                    let avatarStyle = '';
+                    let avatarContent = getInitials(user.name);
+                    
+                    if (user.profilePhoto) {
+                        avatarStyle = `style="background-image: url(${user.profilePhoto}); color: transparent;"`;
+                        avatarContent = '';
+                    }
+                    
+                    div.innerHTML = `
+                        <div class="chat-avatar" ${avatarStyle}>${avatarContent}</div>
+                        <div>
+                            <div class="chat-name">${user.name}</div>
+                            <div class="chat-preview">${user.email}</div>
+                        </div>
+                    `;
+                    
+                    div.addEventListener('click', () => clickHandler(user));
+                    container.appendChild(div);
+                });
+            }
+            
+            function startDirectChat(user) {
+                // Check if chat already exists
+                const chatsKey = `hexamailChats_${currentUser.email}`;
+                let chats = JSON.parse(localStorage.getItem(chatsKey)) || [];
+                
+                const existingChat = chats.find(chat => 
+                    chat.type === 'direct' && 
+                    chat.participants.some(p => p.email === user.email)
+                );
+                
+                if (existingChat) {
+                    // Select existing chat
+                    selectChat(existingChat);
+                    return;
+                }
+                
+                // Create new direct chat
+                const newChat = {
+                    id: generateId(),
+                    type: 'direct',
+                    participants: [
+                        { email: currentUser.email, name: currentUser.name },
+                        { email: user.email, name: user.name }
+                    ],
+                    createdAt: new Date().toISOString()
+                };
+                
+                chats.push(newChat);
+                localStorage.setItem(chatsKey, JSON.stringify(chats));
+                
+                // Also create chat for the other user
+                const otherUserChatsKey = `hexamailChats_${user.email}`;
+                let otherUserChats = JSON.parse(localStorage.getItem(otherUserChatsKey)) || [];
+                otherUserChats.push(newChat);
+                localStorage.setItem(otherUserChatsKey, JSON.stringify(otherUserChats));
+                
+                // Select the new chat
+                loadChats();
+                selectChat(newChat);
+            }
+            
+            function addUserToGroup(user) {
+                // Check if user is already added
+                const existingMember = Array.from(groupMembersList.children).find(child => 
+                    child.getAttribute('data-email') === user.email
+                );
+                
+                if (existingMember) {
+                    showAlert('User is already in the group', 'error');
+                    return;
+                }
+                
+                // Check if we've reached the limit
+                if (groupMembersList.children.length >= 9) { // 10 including current user
+                    showAlert('Group can have maximum 10 participants', 'error');
+                    return;
+                }
+                
+                // Add user to group members list
+                const memberEl = document.createElement('div');
+                memberEl.className = 'group-member';
+                memberEl.setAttribute('data-email', user.email);
+                memberEl.innerHTML = `
+                    ${user.name}
+                    <span class="group-member-remove">
+                        <i class="fas fa-times"></i>
+                    </span>
+                `;
+                
+                memberEl.querySelector('.group-member-remove').addEventListener('click', () => {
+                    memberEl.remove();
+                });
+                
+                groupMembersList.appendChild(memberEl);
+                groupUserSearch.value = '';
+                groupUserSearchResults.innerHTML = '';
+            }
+            
+            function createGroup() {
+                const name = groupName.value.trim();
+                const members = Array.from(groupMembersList.children).map(child => ({
+                    email: child.getAttribute('data-email'),
+                    name: child.textContent.replace('×', '').trim()
+                }));
+                
+                if (!name) {
+                    showAlert('Please enter a group name', 'error');
+                    return;
+                }
+                
+                if (members.length === 0) {
+                    showAlert('Please add at least one participant to the group', 'error');
+                    return;
+                }
+                
+                // Create group chat
+                const newChat = {
+                    id: generateId(),
+                    type: 'group',
+                    name: name,
+                    participants: [
+                        { email: currentUser.email, name: currentUser.name },
+                        ...members
+                    ],
+                    createdAt: new Date().toISOString()
+                };
+                
+                // Save chat for current user
+                const chatsKey = `hexamailChats_${currentUser.email}`;
+                let chats = JSON.parse(localStorage.getItem(chatsKey)) || [];
+                chats.push(newChat);
+                localStorage.setItem(chatsKey, JSON.stringify(chats));
+                
+                // Save chat for each participant
+                members.forEach(member => {
+                    const memberChatsKey = `hexamailChats_${member.email}`;
+                    let memberChats = JSON.parse(localStorage.getItem(memberChatsKey)) || [];
+                    memberChats.push(newChat);
+                    localStorage.setItem(memberChatsKey, JSON.stringify(memberChats));
+                });
+                
+                // Reset form
+                groupName.value = '';
+                groupMembersList.innerHTML = '';
+                newGroupModal.classList.remove('active');
+                
+                // Select the new chat
+                loadChats();
+                selectChat(newChat);
+                
+                showAlert('Group created successfully!', 'success');
+            }
+            
+            function showChatInfo() {
+                if (!currentChat) {
+                    showAlert('No chat selected', 'error');
+                    return;
+                }
+                
+                let infoHTML = '';
+                
+                if (currentChat.type === 'direct') {
+                    const otherUser = currentChat.participants.find(p => p.email !== currentUser.email);
+                    
+                    // Check if other user has a profile photo
+                    const users = JSON.parse(localStorage.getItem('hexamailUsers')) || [];
+                    const otherUserData = users.find(u => u.email === otherUser.email);
+                    
+                    let avatarStyle = '';
+                    let avatarContent = getInitials(otherUser.name);
+                    
+                    if (otherUserData && otherUserData.profilePhoto) {
+                        avatarStyle = `style="background-image: url(${otherUserData.profilePhoto}); color: transparent;"`;
+                        avatarContent = '';
+                    }
+                    
+                    infoHTML = `
+                        <div class="text-center mb-4">
+                            <div class="chat-avatar" style="width: 80px; height: 80px; font-size: 2rem; margin: 0 auto; ${avatarStyle}">${avatarContent}</div>
+                            <h3 style="margin-top: 1rem;">${otherUser.name}</h3>
+                            <p>${otherUser.email}</p>
+                        </div>
+                    `;
+                } else {
+                    infoHTML = `
+                        <div class="text-center mb-4">
+                            <div class="chat-avatar" style="width: 80px; height: 80px; font-size: 2rem; margin: 0 auto;">${getInitials(currentChat.name)}</div>
+                            <h3 style="margin-top: 1rem;">${currentChat.name}</h3>
+                            <p>${currentChat.participants.length} participants</p>
+                        </div>
+                        <h4 style="margin-bottom: 1rem;">Participants</h4>
+                        <div>
+                            ${currentChat.participants.map(p => {
+                                // Check if participant has a profile photo
+                                const users = JSON.parse(localStorage.getItem('hexamailUsers')) || [];
+                                const participantData = users.find(u => u.email === p.email);
+                                
+                                let avatarStyle = '';
+                                let avatarContent = getInitials(p.name);
+                                
+                                if (participantData && participantData.profilePhoto) {
+                                    avatarStyle = `style="background-image: url(${participantData.profilePhoto}); color: transparent;"`;
+                                    avatarContent = '';
+                                }
+                                
+                                return `
+                                <div class="chat-member-item">
+                                    <div class="chat-member-info">
+                                        <div class="chat-avatar" ${avatarStyle}>${avatarContent}</div>
+                                        <div>
+                                            <div class="chat-name">${p.name}</div>
+                                            <div class="chat-preview">${p.email}</div>
+                                        </div>
+                                    </div>
+                                    ${p.email !== currentUser.email ? `
+                                    <div class="chat-member-actions">
+                                        <button class="btn btn-outline view-user-profile" data-email="${p.email}" data-name="${p.name}">
+                                            <i class="fas fa-user"></i> Profile
+                                        </button>
+                                    </div>
+                                    ` : ''}
+                                </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                }
+                
+                chatInfoContent.innerHTML = infoHTML;
+                
+                // Add event listeners to profile buttons
+                document.querySelectorAll('.view-user-profile').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const email = e.currentTarget.getAttribute('data-email');
+                        const name = e.currentTarget.getAttribute('data-name');
+                        chatInfoModal.classList.remove('active');
+                        showUserProfile(email, name);
+                    });
+                });
+                
+                chatInfoModal.classList.add('active');
+            }
+            
+            function toggleEmojiPicker() {
+                if (emojiPickerContainer.classList.contains('active')) {
+                    emojiPickerContainer.classList.remove('active');
+                } else {
+                    if (!emojiPicker) {
+                        emojiPicker = document.createElement('emoji-picker');
+                        emojiPicker.classList.add('light');
+                        emojiPicker.addEventListener('emoji-click', event => {
+                            chatInput.value += event.detail.unicode;
+                            emojiPickerContainer.classList.remove('active');
+                        });
+                        emojiPickerContainer.appendChild(emojiPicker);
+                    }
+                    emojiPickerContainer.classList.add('active');
+                }
+            }
+            
+            function handleImageUpload(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                if (!file.type.startsWith('image/')) {
+                    showAlert('Please select an image file', 'error');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const imageData = event.target.result;
+                    
+                    // Create message with image
+                    const message = {
+                        id: generateId(),
+                        senderEmail: currentUser.email,
+                        content: 'Shared an image',
+                        image: imageData,
+                        timestamp: new Date().toISOString()
+                    };
+                    
+                    // Save message to chat
+                    const messagesKey = `hexamailChatMessages_${currentChat.id}`;
+                    const messages = JSON.parse(localStorage.getItem(messagesKey)) || [];
+                    messages.push(message);
+                    localStorage.setItem(messagesKey, JSON.stringify(messages));
+                    
+                    // Update chat last message
+                    const chatsKey = `hexamailChats_${currentUser.email}`;
+                    let chats = JSON.parse(localStorage.getItem(chatsKey)) || [];
+                    const chatIndex = chats.findIndex(c => c.id === currentChat.id);
+                    
+                    if (chatIndex !== -1) {
+                        chats[chatIndex].lastMessage = 'Shared an image';
+                        chats[chatIndex].lastMessageTimestamp = message.timestamp;
+                        localStorage.setItem(chatsKey, JSON.stringify(chats));
+                    }
+                    
+                    // Notify other participants
+                    notifyChatParticipants(currentChat, message);
+                    
+                    // Reload messages
+                    loadChatMessages(currentChat);
+                    
+                    // Reset input
+                    imageInput.value = '';
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            function filterChats() {
+                const query = chatSearch.value.trim().toLowerCase();
+                const chatItems = document.querySelectorAll('.chat-item');
+                
+                chatItems.forEach(item => {
+                    const chatName = item.querySelector('.chat-name').textContent.toLowerCase();
+                    const chatPreview = item.querySelector('.chat-preview').textContent.toLowerCase();
+                    
+                    if (chatName.includes(query) || chatPreview.includes(query)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+            
+            function startChatChecking() {
+                // Check for new chat messages every 2 seconds
+                chatCheckInterval = setInterval(() => {
+                    if (currentUser) {
+                        const chatsKey = `hexamailChats_${currentUser.email}`;
+                        const currentChats = JSON.parse(localStorage.getItem(chatsKey)) || [];
+                        
+                        // Check if any chat has new messages
+                        const hasNewMessages = currentChats.some(chat => chat.unreadCount > 0);
+                        
+                        if (hasNewMessages) {
+                            // Update chat list
+                            loadChats();
+                            
+                            // Update badge count
+                            const unreadChats = currentChats.filter(chat => chat.unreadCount > 0).length;
+                            document.getElementById('chat-count').textContent = unreadChats;
+                        }
+                    }
+                }, 2000);
             }
             
             // Helper Functions
@@ -2258,6 +4042,10 @@
             
             function getInitials(name) {
                 return name.split(' ').map(part => part[0]).join('').toUpperCase();
+            }
+            
+            function generateId() {
+                return Math.random().toString(36).substring(2) + Date.now().toString(36);
             }
             
             function showAlert(message, type = 'info') {
